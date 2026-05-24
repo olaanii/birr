@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ethiowallet-api
+  namespace: ethiopia-chain
+  labels:
+    app: ethiowallet-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ethiowallet-api
+  template:
+    metadata:
+      labels:
+        app: ethiowallet-api
+    spec:
+      containers:
+      - name: ethiowallet-api
+        image: ethiowallet-api:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        env:
+        - name: NETWORK
+          value: "testnet"
+        - name: PORT
+          value: "8080"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /api/v1/health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /api/v1/health
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ethiowallet-api
+  namespace: ethiopia-chain
+  labels:
+    app: ethiowallet-api
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 8080
+    targetPort: 8080
+    name: http
+    protocol: TCP
+  selector:
+    app: ethiowallet-api

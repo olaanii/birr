@@ -1,0 +1,149 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ethiopia-chain-testnet
+  namespace: ethiopia-chain
+  labels:
+    app: ethiopia-chain
+    network: testnet
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ethiopia-chain
+      network: testnet
+  template:
+    metadata:
+      labels:
+        app: ethiopia-chain
+        network: testnet
+    spec:
+      containers:
+      - name: ethiopia-chain
+        image: ethiopia-chain:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 36656
+          name: p2p
+          protocol: TCP
+        - containerPort: 9545
+          name: rpc
+          protocol: TCP
+        - containerPort: 9546
+          name: ws
+          protocol: TCP
+        env:
+        - name: NETWORK
+          value: "testnet"
+        - name: DATADIR
+          value: "/data"
+        - name: GENESIS
+          value: "false"
+        - name: FAUCET
+          value: "true"
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: config
+          mountPath: /app/config
+          readOnly: true
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "2000m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 9545
+          initialDelaySeconds: 60
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 9545
+          initialDelaySeconds: 30
+          periodSeconds: 10
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: ethiopia-chain-testnet-pvc
+      - name: config
+        configMap:
+          name: ethiopia-chain-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ethiopia-chain-mainnet
+  namespace: ethiopia-chain
+  labels:
+    app: ethiopia-chain
+    network: mainnet
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: ethiopia-chain
+      network: mainnet
+  template:
+    metadata:
+      labels:
+        app: ethiopia-chain
+        network: mainnet
+    spec:
+      containers:
+      - name: ethiopia-chain
+        image: ethiopia-chain:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 26656
+          name: p2p
+          protocol: TCP
+        - containerPort: 8545
+          name: rpc
+          protocol: TCP
+        - containerPort: 8546
+          name: ws
+          protocol: TCP
+        env:
+        - name: NETWORK
+          value: "mainnet"
+        - name: DATADIR
+          value: "/data"
+        - name: GENESIS
+          value: "false"
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: config
+          mountPath: /app/config
+          readOnly: true
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "1000m"
+          limits:
+            memory: "4Gi"
+            cpu: "4000m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8545
+          initialDelaySeconds: 60
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8545
+          initialDelaySeconds: 30
+          periodSeconds: 10
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: ethiopia-chain-mainnet-pvc
+      - name: config
+        configMap:
+          name: ethiopia-chain-config

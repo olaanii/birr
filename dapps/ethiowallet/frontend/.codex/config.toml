@@ -1,0 +1,9 @@
+[mcp_servers.flutterflow_ai]
+command = "flutterflow"
+args = ["ai", "mcp", "--workspace=C:\\Users\\PC\\Documents\\BIRR\\dapps\\ethiowallet\\frontend"]
+
+[features]
+rmcp_client = true
+
+[mcp_servers.figma]
+url = "https://mcp.figma.com/mcp"

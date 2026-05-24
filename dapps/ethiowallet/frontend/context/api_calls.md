@@ -1,0 +1,35 @@
+## API Calls
+### Group: EthioWalletApi (http://localhost:8081)
+- CreateWallet [POST] /api/v1/wallet/create
+  - Response: DataStruct<WalletResponse>
+- ImportWallet [POST] /api/v1/wallet/import
+  - Variables: mnemonic (String)
+  - Body: JSON
+  - Response: DataStruct<WalletResponse>
+- GetWalletBalance [GET] /api/v1/wallet/balance?address=[address]
+  - Variables: address (String)
+  - Response: DataStruct<BalanceResponse>
+- TransferTokens [POST] /api/v1/wallet/transfer
+  - Variables: recipient (String), amount (Double), token (String), address (String)
+  - Body: JSON
+  - Response: DataStruct<TransferResponse>
+- LockWallet [POST] /api/v1/wallet/lock
+  - Variables: address (String), pin (String)
+  - Body: JSON
+  - Response: DataStruct<LockResponse>
+- UnlockWallet [POST] /api/v1/wallet/unlock
+  - Variables: address (String), pin (String)
+  - Body: JSON
+  - Response: DataStruct<LockResponse>
+- GetDailyLimits [GET] /api/v1/wallet/limits?address=[address]
+  - Variables: address (String)
+  - Response: DataStruct<LimitResponse>
+- SetDailyLimits [POST] /api/v1/wallet/limits/set
+  - Variables: address (String), limit (Double)
+  - Body: JSON
+  - Response: DataStruct<LimitResponse>
+- GetNetworkStatus [GET] /api/v1/network/status
+  - Response: DataStruct<NetworkStatusResponse>
+- GetHealth [GET] /api/v1/health
+  - Response: DataStruct<HealthResponse>
+

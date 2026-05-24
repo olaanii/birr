@@ -1,0 +1,28 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'ethiopia-chain-testnet'
+    static_configs:
+      - targets: ['ethiopia-chain-testnet:9545']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'ethiopia-chain-mainnet'
+    static_configs:
+      - targets: ['ethiopia-chain-mainnet:8545']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'ethiopia-scanner'
+    static_configs:
+      - targets: ['ethiopia-scanner:8080']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          - alertmanager:9093

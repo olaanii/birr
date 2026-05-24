@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ethiopia-chain-testnet
+  namespace: ethiopia-chain
+  labels:
+    app: ethiopia-chain
+    network: testnet
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 36656
+    targetPort: 36656
+    name: p2p
+    protocol: TCP
+  - port: 9545
+    targetPort: 9545
+    name: rpc
+    protocol: TCP
+  - port: 9546
+    targetPort: 9546
+    name: ws
+    protocol: TCP
+  selector:
+    app: ethiopia-chain
+    network: testnet
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ethiopia-chain-mainnet
+  namespace: ethiopia-chain
+  labels:
+    app: ethiopia-chain
+    network: mainnet
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 26656
+    targetPort: 26656
+    name: p2p
+    protocol: TCP
+  - port: 8545
+    targetPort: 8545
+    name: rpc
+    protocol: TCP
+  - port: 8546
+    targetPort: 8546
+    name: ws
+    protocol: TCP
+  selector:
+    app: ethiopia-chain
+    network: mainnet
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ethiopia-scanner
+  namespace: ethiopia-chain
+  labels:
+    app: ethiopia-scanner
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 8080
+    targetPort: 8080
+    name: http
+    protocol: TCP
+  selector:
+    app: ethiopia-scanner

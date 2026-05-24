@@ -1,0 +1,55 @@
+{
+  "dashboard": {
+    "title": "EthiopiaChain Blockchain Dashboard",
+    "panels": [
+      {
+        "title": "Block Height",
+        "targets": [
+          {
+            "expr": "ethiopia_chain_block_height"
+          }
+        ]
+      },
+      {
+        "title": "Transactions Per Second",
+        "targets": [
+          {
+            "expr": "rate(ethiopia_chain_transactions_total[1m])"
+          }
+        ]
+      },
+      {
+        "title": "Active Peers",
+        "targets": [
+          {
+            "expr": "ethiopia_chain_peers_count"
+          }
+        ]
+      },
+      {
+        "title": "RPC Request Rate",
+        "targets": [
+          {
+            "expr": "rate(ethiopia_chain_rpc_requests_total[5m])"
+          }
+        ]
+      },
+      {
+        "title": "Memory Usage",
+        "targets": [
+          {
+            "expr": "process_resident_memory_bytes"
+          }
+        ]
+      },
+      {
+        "title": "CPU Usage",
+        "targets": [
+          {
+            "expr": "rate(process_cpu_seconds_total[1m])"
+          }
+        ]
+      }
+    ]
+  }
+}

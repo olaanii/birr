@@ -1,0 +1,33 @@
+## Pages (12)
+- DashboardPage [`Scaffold_4hww59pl`] → dashboard
+  - Navigates to: DailyLimitPage, LockWalletPage, ReceivePage, SendPage, SettingsPage
+  - Components: MetricPill, QuickActionTile, TransactionCard
+- ResetPasswordPage [`Scaffold_3sy0q6v4`] → reset-password
+  - State: email (String)
+- PinSetupPage [`Scaffold_5lz5sk7g`] → pin-setup
+  - Navigates to: DashboardPage
+  - State: pinInput (String)
+- WalletCreatePage [`Scaffold_9iuq4mmq`] → wallet-create
+  - Navigates to: PinSetupPage, WalletImportPage
+  - State: confirmedMnemonic (Boolean)
+- WalletImportPage [`Scaffold_ttzicysu`] → wallet-import
+  - Navigates to: PinSetupPage
+  - State: mnemonicInput (String)
+- SendPage [`Scaffold_cn9xwri3`] → send
+  - State: recipientAddress (String), sendAmount (Double), sendToken (String)
+- ReceivePage [`Scaffold_hvdr20c7`] → receive
+- DailyLimitPage [`Scaffold_49ydpym1`] → daily-limit
+  - Components: HistoryCard
+- LockWalletPage [`Scaffold_94x15m6p`] → lock
+  - Navigates to: UnlockWalletPage
+  - State: pinEntry (String)
+- UnlockWalletPage [`Scaffold_o8gdgzax`] → unlock
+  - Navigates to: DashboardPage
+  - State: pinEntry (String)
+- SettingsPage [`Scaffold_73ms52wg`] → settings
+  - Navigates to: DailyLimitPage, PinSetupPage
+- SignInPage [`Scaffold_01ctwb87`] [initial]
+  - Navigates to: ResetPasswordPage, WalletCreatePage, WalletImportPage
+  - Components: SocialButton
+  - State: email (String), password (String)
+
